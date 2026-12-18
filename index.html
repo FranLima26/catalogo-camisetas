@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catálogo Camisetas</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Pasá las remeras, tocá una y girala.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catálogo Camisetas">
+<meta property="og:description" content="Pasá las remeras, tocá una y girala.">
+<meta property="og:url" content="https://franlima26.github.io/catalogo-camisetas/">
+<meta property="og:image" content="https://franlima26.github.io/catalogo-camisetas/vista.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
+<style>
+:root{--bg:#e2e3e1;--luz:#eeefed;--ink:#161718;--mute:#62656a;--line:#c6c8c7;--campo:#d6d8d6;--card:#f1f2f0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(75% 70% at 50% 42%,var(--luz),var(--bg) 100%);color:var(--ink);font:400 13px/1.5 Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;height:100dvh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{-webkit-user-drag:none;user-select:none}
+
+/* ---------- barra superior */
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 32px;gap:16px;position:relative;z-index:5}
+.logo{font-weight:700;font-stretch:125%;font-size:15px}
+nav{display:flex;gap:26px}
+nav button{font-size:12.5px;color:var(--mute);padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+nav button:hover{color:var(--ink)}
+nav button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.der{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.buscar{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:5px 2px;width:140px}
+.buscar:focus-within{border-color:var(--ink)}
+.buscar input{border:0;background:none;font:inherit;width:100%;color:var(--ink)}
+.buscar input::placeholder{color:var(--mute)}
+.buscar input:focus{outline:0}
+[hidden]{display:none!important}
+.ig{display:flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none;font-size:12.5px;white-space:nowrap}
+.ig:hover span{text-decoration:underline;text-underline-offset:3px}
+.ig svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none}
+.ig.abajo{display:none}
+.icono{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;position:relative;transition:background .2s}
+.icono:hover{background:var(--campo)}
+.icono svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
+.cuenta{position:absolute;top:2px;right:0;background:var(--ink);color:var(--bg);font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center;padding:0 4px;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.cuenta.si{transform:scale(1)}
+
+/* ---------- colecciones */
+.colecciones{display:flex;justify-content:center;gap:24px;padding:8px 0 0;flex-wrap:wrap}
+.colecciones button{font-size:12.5px;padding:4px 0;color:var(--mute);transition:color .2s}
+.colecciones button:hover{color:var(--ink)}
+.colecciones button[aria-pressed=true]{color:var(--ink);font-weight:600}
+
+/* ---------- perchero */
+#perchero{flex:1;position:relative;isolation:isolate;z-index:0;overflow:hidden;touch-action:pan-y;cursor:grab;min-height:0;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+#perchero.arrastrando{cursor:grabbing}
+.barra{position:absolute;left:0;right:0;height:4px;border-radius:2px;background:linear-gradient(#fbfbfb,#b4b7b8 45%,#7e8284);box-shadow:0 10px 9px rgba(22,23,24,.10);z-index:1}
+.prenda{position:absolute;top:0;left:0;transform-origin:50% 0;will-change:transform;cursor:pointer;padding:0}
+.prenda img{display:block;height:100%;width:auto;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(22,23,24,.20)) drop-shadow(0 12px 12px rgba(22,23,24,.16))}
+.lienzo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2000}
+.prenda.tela img,.escena.tela .cara img{opacity:0;filter:none}
+.vacio{position:absolute;inset:0;display:none;place-items:center;color:var(--mute);font-size:14px}
+
+/* ---------- pie del perchero */
+footer{padding:0 32px 36px}
+.actual{text-align:center;min-width:280px}
+.actual b{font-weight:600;font-stretch:118%;font-size:17px;line-height:1.2;display:block;text-wrap:balance}
+.actual small,.actual em{font-style:normal;color:var(--mute);font-size:12.5px}
+.actual small::after{content:" · "}
+
+/* ---------- ficha */
+#ficha{position:fixed;inset:0;background:radial-gradient(48% 62% at 36% 46%,var(--luz),var(--bg) 100%);z-index:20;display:grid;grid-template-columns:minmax(0,600px) 340px;justify-content:center;column-gap:clamp(24px,5vw,88px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#ficha.abierta{opacity:1;visibility:visible;transition:opacity .35s}
+.cerrar{position:absolute;top:18px;right:24px;display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;z-index:2;background:var(--bg)}
+.cerrar:hover{border-color:var(--ink)}
+.escena{position:relative;display:grid;place-items:center;perspective:1600px;cursor:grab;touch-action:pan-y;overflow:hidden}
+.escena.arrastrando{cursor:grabbing}
+.giro{position:relative;height:min(64vh,600px);aspect-ratio:.749;transform-style:preserve-3d;transform-origin:50% 0}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cara img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(22,23,24,.20)) drop-shadow(0 22px 22px rgba(22,23,24,.17))}
+.cara.atras{transform:rotateY(180deg)}
+.pista{position:absolute;bottom:calc(50% - min(32vh,300px) - 52px);left:0;right:0;text-align:center;color:var(--mute);font-size:12px}
+#ficha.abierta .giro{animation:entrar .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes entrar{from{transform:translateY(-40px) rotateY(-70deg);opacity:0}}
+.info{align-self:center}
+.info small{color:var(--mute);font-size:12.5px}
+.info h1{font-weight:600;font-stretch:118%;font-size:27px;line-height:1.15;margin:4px 0 8px;text-wrap:balance}
+.precio{font-size:14px;color:var(--ink)}
+.grupo{margin-top:26px}
+.grupo>span{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-bottom:9px}
+.grupo>span b{color:var(--ink);font-weight:500}
+.opciones{display:flex;gap:8px;flex-wrap:wrap}
+.color{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);position:relative}
+.color[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border:1.5px solid var(--ink);border-radius:50%}
+.talle{min-width:48px;height:38px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;transition:all .15s}
+.talle:hover{border-color:var(--ink)}
+.talle[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.agregar{margin-top:28px;width:100%;height:50px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:13.5px;position:relative;overflow:hidden;transition:transform .15s,background .3s}
+.agregar:active{transform:scale(.98)}
+.agregar.listo{background:#2f6b3a}
+.agregar.falta{animation:sacudir .35s}
+@keyframes sacudir{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.aviso{min-height:18px;margin-top:8px;font-size:12px;color:var(--mute);text-align:center}
+.detalles{margin-top:22px;border-top:1px solid var(--line)}
+.detalles details{border-bottom:1px solid var(--line)}
+.detalles summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:13px 0;font-size:12.5px}
+.detalles summary::after{content:"+";color:var(--mute)}
+.detalles details[open] summary::after{content:"–"}
+.detalles p{color:var(--mute);font-size:12.5px;padding:0 0 14px}
+
+/* ---------- carrito */
+#velo{position:fixed;inset:0;background:rgba(20,20,20,.28);z-index:30;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+#velo.si{opacity:1;visibility:visible;transition:opacity .3s}
+#carrito{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:var(--card);z-index:31;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+#carrito.si{transform:none}
+#carrito h2{font-weight:500;font-size:16px;padding:22px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.lista{flex:1;overflow:auto;padding:8px 24px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item img{width:64px;height:80px;object-fit:contain;background:var(--bg);border-radius:6px}
+.item b{font-weight:500;display:block}
+.item small{color:var(--mute)}
+.cant{display:flex;align-items:center;gap:8px;margin-top:6px}
+.cant button{width:24px;height:24px;border:1px solid var(--line);border-radius:50%;line-height:1}
+.quitar{color:var(--mute);font-size:11.5px;text-decoration:underline}
+.pie{padding:18px 24px 24px;border-top:1px solid var(--line)}
+.pie p{color:var(--mute);font-size:12px;margin-bottom:12px}
+.pedir{width:100%;height:48px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500}
+.nada{color:var(--mute);text-align:center;padding:60px 0}
+
+/* ---------- celular */
+@media (max-width:760px){
+  header{grid-template-columns:auto 1fr;padding:10px 16px 4px;gap:8px 16px}
+  nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:18px;overflow-x:auto}
+  .buscar{width:auto;flex:1;max-width:150px}
+  .colecciones{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 16px;flex:none;scrollbar-width:none}
+  .colecciones button{flex:none;padding:11px 0}
+  nav button{padding:10px 0}
+  .der .ig{display:none}
+  .ig.abajo{display:flex;justify-content:center;padding:12px 0 0}
+  .buscar input{font-size:16px}
+  .icono{width:44px;height:44px}
+  .talle{height:44px}
+  .cerrar{padding:10px 16px}
+  .cant button{width:36px;height:36px}
+  .quitar{padding:12px 0}
+  .pie{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  footer{padding:0 16px calc(26px + env(safe-area-inset-bottom))}
+  #perchero{-webkit-mask:none;mask:none}
+  #ficha{grid-template-columns:1fr;grid-template-rows:50vh auto;overflow:auto}
+  .giro{height:40vh}
+  .info{padding:18px 20px 40px;align-self:start}
+  .pista{bottom:4px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="logo">Catálogo Camisetas</div>
+  <nav aria-label="Filtrar por color">
+    <button data-color="todas" aria-pressed="true">Todas</button>
+    <button data-color="negra" aria-pressed="false">Remeras negras</button>
+    <button data-color="blanca" aria-pressed="false">Remeras blancas</button>
+  </nav>
+  <div class="der">
+    <label class="buscar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="buscar" type="search" placeholder="Buscar" aria-label="Buscar diseño"></label>
+    <a class="ig" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.9" cy="7.1" r=".6" fill="currentColor"/></svg><span></span></a>
+    <button class="icono" id="abrirCarrito" aria-label="Abrir carrito"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cuenta" id="cuenta">0</span></button>
+  </div>
+</header>
+
+<div class="colecciones" id="colecciones" aria-label="Colecciones"></div>
+
+<main id="perchero" aria-label="Perchero de remeras. Arrastrá o usá la rueda para moverlo.">
+  <div class="barra" id="barra"></div>
+  <canvas class="lienzo" id="lienzo" aria-hidden="true"></canvas>
+  <div class="vacio" id="vacio">No hay remeras con esa búsqueda.</div>
+</main>
+
+<footer>
+  <div class="actual" aria-live="polite"><b id="actNombre">&nbsp;</b><small id="actColeccion">&nbsp;</small><em id="actPrecio">&nbsp;</em></div>
+  <a class="ig abajo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.9" cy="7.1" r=".6" fill="currentColor"/></svg><span></span></a>
+</footer>
+
+<section id="ficha" role="dialog" aria-modal="true" aria-labelledby="fNombre">
+  <button class="cerrar" id="cerrar">Cerrar <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div class="escena" id="escena">
+    <div class="giro" id="giro">
+      <div class="cara"><img id="fFrente" alt=""></div>
+      <div class="cara atras"><img id="fAtras" alt="Espalda lisa"></div>
+    </div>
+    <canvas class="lienzo" id="lienzoFicha" aria-hidden="true"></canvas>
+    <div class="pista">Arrastrá para girar</div>
+  </div>
+  <div class="info">
+    <small id="fColeccion"></small>
+    <h1 id="fNombre"></h1>
+    <div class="precio" id="fPrecio"></div>
+    <div class="grupo"><span>Color <b id="fColorNombre"></b></span><div class="opciones" id="fColores"></div></div>
+    <div class="grupo"><span>Talle <b id="fTalleNombre"></b></span><div class="opciones" id="fTalles"></div></div>
+    <button class="agregar" id="agregar">Agregar al carrito</button>
+    <div class="aviso" id="aviso" aria-live="polite"></div>
+    <div class="detalles">
+      <details><summary>Descripción</summary><p>Remera de algodón con estampado DTF de alta definición. Colores intensos que acompañan el movimiento de la tela.</p></details>
+      <details><summary>Cuidados</summary><p>Lavar del revés con agua fría. No planchar sobre el estampado. No usar secarropas a alta temperatura.</p></details>
+    </div>
+  </div>
+</section>
+
+<div id="velo"></div>
+<aside id="carrito" aria-label="Carrito">
+  <h2>Tu carrito <button class="icono" id="cerrarCarrito" aria-label="Cerrar carrito"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h2>
+  <div class="lista" id="lista"></div>
+  <div class="pie"><p>Te respondemos por WhatsApp con el precio final y el envío.</p><button class="pedir" id="pedir">Hacer el pedido por WhatsApp</button></div>
+</aside>
+
+<script>
+/* ===== CONFIGURACIÓN: completá estos datos ===== */
+const MARCA = 'Catálogo Camisetas';
+const INSTAGRAM = 'limaa.fraanco';   // usuario, sin @. Con '' no se muestra
+const WHATSAPP = '';          // con '' no hay carrito y se consulta por Instagram; número con código de país, sin + ni espacios. Ej: 5491112345678
+const PRECIO = null;          // ej: 25000  → se muestra "$ 25.000". Con null no se muestra precio
+const TALLES = ['S','M','L','XL','XXL'];
+/* =============================================== */
+const PRODUCTOS = [{"id": "boca-es-pueblo", "nombre": "Boca es pueblo", "coleccion": "Maradona", "variantes": {"negra": "01-boca-es-pueblo-negra"}}, {"id": "xeneize", "nombre": "Xeneize", "coleccion": "Maradona", "variantes": {"negra": "02-xeneize-negra"}}, {"id": "el-10-de-boca", "nombre": "El 10 de Boca", "coleccion": "Maradona", "variantes": {"negra": "03-el-10-de-boca-negra"}}, {"id": "habano-y-boina", "nombre": "Habano y boina", "coleccion": "Maradona", "variantes": {"negra": "04-habano-y-boina-negra"}}, {"id": "cuando-el-destino", "nombre": "Cuando el destino", "coleccion": "Maradona", "variantes": {"negra": "05-cuando-el-destino-negra"}}, {"id": "diego-campeon", "nombre": "Diego campeón", "coleccion": "Maradona", "variantes": {"negra": "06-diego-campeon-negra"}}, {"id": "la-moneda", "nombre": "La moneda", "coleccion": "Maradona", "variantes": {"negra": "07-la-moneda-negra"}}, {"id": "fiorito-city", "nombre": "Fiorito City", "coleccion": "Maradona", "variantes": {"negra": "08-fiorito-city-negra"}}, {"id": "pelota-en-la-cabeza-perfil", "nombre": "Pelota en la cabeza, perfil", "coleccion": "Maradona", "variantes": {"negra": "09-pelota-en-la-cabeza-perfil-negra"}}, {"id": "pelota-en-la-cabeza-frente", "nombre": "Pelota en la cabeza, frente", "coleccion": "Maradona", "variantes": {"negra": "10-pelota-en-la-cabeza-frente-negra"}}, {"id": "pelota-y-venda", "nombre": "Pelota y venda", "coleccion": "Maradona", "variantes": {"negra": "11-pelota-y-venda-negra"}}, {"id": "mechon-rubio", "nombre": "Mechón rubio", "coleccion": "Maradona", "variantes": {"negra": "12-mechon-rubio-negra"}}, {"id": "retrato-en-blanco-y-negro", "nombre": "Retrato en blanco y negro", "coleccion": "Maradona", "variantes": {"negra": "13-retrato-en-blanco-y-negro-negra"}}, {"id": "diego-azul-y-oro-blanco-y-negro", "nombre": "Diego azul y oro, blanco y negro", "coleccion": "Maradona", "variantes": {"negra": "14-diego-azul-y-oro-blanco-y-negro-negra"}}, {"id": "puma-10", "nombre": "Puma 10", "coleccion": "Maradona", "variantes": {"negra": "15-puma-10-negra"}}, {"id": "brindis", "nombre": "Brindis", "coleccion": "Maradona", "variantes": {"negra": "16-brindis-negra"}}, {"id": "feliz-navidad", "nombre": "Feliz Navidad", "coleccion": "Maradona", "variantes": {"negra": "17-feliz-navidad-negra", "blanca": "21-feliz-navidad-blanca"}}, {"id": "beso-al-sol", "nombre": "Beso al sol", "coleccion": "Maradona", "variantes": {"blanca": "18-beso-al-sol-blanca"}}, {"id": "maradona-argentina", "nombre": "Maradona Argentina", "coleccion": "Maradona", "variantes": {"blanca": "19-maradona-argentina-blanca"}}, {"id": "d10s", "nombre": "D10S", "coleccion": "Maradona", "variantes": {"blanca": "20-d10s-blanca"}}, {"id": "diego-piluso-franja", "nombre": "Diego Piluso, franja", "coleccion": "Boca", "variantes": {"negra": "22-diego-piluso-franja-negra"}}, {"id": "diego-piluso-estrellas", "nombre": "Diego Piluso, estrellas", "coleccion": "Boca", "variantes": {"negra": "23-diego-piluso-estrellas-negra"}}, {"id": "diego-piluso-total-black", "nombre": "Diego Piluso, total black", "coleccion": "Boca", "variantes": {"negra": "24-diego-piluso-total-black-negra"}}, {"id": "paredes-piluso", "nombre": "Paredes Piluso", "coleccion": "Boca", "variantes": {"negra": "25-paredes-piluso-negra", "blanca": "30-paredes-piluso-blanca"}}, {"id": "paredes-firma-color", "nombre": "Paredes firma, color", "coleccion": "Boca", "variantes": {"negra": "26-paredes-firma-color-negra"}}, {"id": "paredes-firma-blanco-y-negro", "nombre": "Paredes firma, blanco y negro", "coleccion": "Boca", "variantes": {"negra": "27-paredes-firma-blanco-y-negro-negra"}}, {"id": "paredes-dale-boca", "nombre": "Paredes Dale Boca", "coleccion": "Boca", "variantes": {"negra": "28-paredes-dale-boca-negra"}}, {"id": "camisetas-96-2002", "nombre": "Camisetas 96-2002", "coleccion": "Boca", "variantes": {"negra": "29-camisetas-96-2002-negra", "blanca": "31-camisetas-96-2002-blanca"}}, {"id": "messi", "nombre": "Messi", "coleccion": "Ídolos", "variantes": {"negra": "32-messi-negra"}}, {"id": "enzo-topo-gigio", "nombre": "Enzo Topo Gigio", "coleccion": "Ídolos", "variantes": {"negra": "33-enzo-topo-gigio-negra"}}, {"id": "jordan", "nombre": "Jordan", "coleccion": "Ídolos", "variantes": {"negra": "34-jordan-negra"}}, {"id": "otamendi-lbdt-14", "nombre": "Otamendi LBDT 14", "coleccion": "Ídolos", "variantes": {"negra": "35-otamendi-lbdt-14-negra", "blanca": "36-otamendi-lbdt-14-blanca"}}, {"id": "boca-juniors", "nombre": "Boca Juniors", "coleccion": "Líneas retro", "variantes": {"negra": "37-boca-juniors-negra"}}, {"id": "river-plate", "nombre": "River Plate", "coleccion": "Líneas retro", "variantes": {"negra": "38-river-plate-negra"}}, {"id": "independiente", "nombre": "Independiente", "coleccion": "Líneas retro", "variantes": {"negra": "39-independiente-negra"}}, {"id": "racing-club", "nombre": "Racing Club", "coleccion": "Líneas retro", "variantes": {"negra": "40-racing-club-negra"}}, {"id": "san-lorenzo", "nombre": "San Lorenzo", "coleccion": "Líneas retro", "variantes": {"negra": "41-san-lorenzo-negra"}}, {"id": "velez", "nombre": "Vélez", "coleccion": "Líneas retro", "variantes": {"negra": "42-velez-negra"}}, {"id": "rosario-central", "nombre": "Rosario Central", "coleccion": "Líneas retro", "variantes": {"negra": "43-rosario-central-negra"}}, {"id": "newell-s", "nombre": "Newell's", "coleccion": "Líneas retro", "variantes": {"negra": "44-newell-s-negra"}}, {"id": "boca-120-aniversario", "nombre": "Boca 120 aniversario", "coleccion": "Escudos bordados", "variantes": {"negra": "45-boca-120-aniversario-negra", "blanca": "45-boca-120-aniversario-blanca"}}, {"id": "boca-2026", "nombre": "Boca 2026", "coleccion": "Escudos bordados", "variantes": {"negra": "46-boca-2026-negra", "blanca": "46-boca-2026-blanca"}}, {"id": "boca-78", "nombre": "Boca 78", "coleccion": "Escudos bordados", "variantes": {"negra": "47-boca-78-negra", "blanca": "47-boca-78-blanca"}}, {"id": "boca-retro", "nombre": "Boca retro", "coleccion": "Escudos bordados", "variantes": {"negra": "48-boca-retro-negra", "blanca": "48-boca-retro-blanca"}}, {"id": "river-1933", "nombre": "River 1933", "coleccion": "Escudos bordados", "variantes": {"negra": "49-river-1933-negra", "blanca": "49-river-1933-blanca"}}, {"id": "river-1985", "nombre": "River 1985", "coleccion": "Escudos bordados", "variantes": {"negra": "50-river-1985-negra", "blanca": "50-river-1985-blanca"}}, {"id": "river-2014", "nombre": "River 2014", "coleccion": "Escudos bordados", "variantes": {"negra": "51-river-2014-negra", "blanca": "51-river-2014-blanca"}}, {"id": "river-2026", "nombre": "River 2026", "coleccion": "Escudos bordados", "variantes": {"negra": "52-river-2026-negra", "blanca": "52-river-2026-blanca"}}, {"id": "boca-1996", "nombre": "Boca 1996", "coleccion": "Escudos bordados", "variantes": {"negra": "53-boca-1996-negra", "blanca": "53-boca-1996-blanca"}}, {"id": "boca-primer-escudo", "nombre": "Boca primer escudo", "coleccion": "Escudos bordados", "variantes": {"negra": "54-boca-primer-escudo-negra", "blanca": "54-boca-primer-escudo-blanca"}}, {"id": "river-1994", "nombre": "River 1994", "coleccion": "Escudos bordados", "variantes": {"negra": "55-river-1994-negra", "blanca": "55-river-1994-blanca"}}, {"id": "river-primer-escudo", "nombre": "River primer escudo", "coleccion": "Escudos bordados", "variantes": {"negra": "56-river-primer-escudo-negra", "blanca": "56-river-primer-escudo-blanca"}}];
+
+const $ = s => document.querySelector(s);
+const precioTxt = () => PRECIO ? '$ ' + PRECIO.toLocaleString('es-AR') : '';
+const img = (n, chica) => `img/${n}${chica ? '-s' : ''}.webp`;
+document.title = MARCA; $('#logo').textContent = MARCA;
+document.querySelectorAll('.ig').forEach(a => { a.hidden = !INSTAGRAM; a.href = `https://www.instagram.com/${INSTAGRAM}/`; a.querySelector('span').textContent = '@' + INSTAGRAM; });
+$('#abrirCarrito').hidden = !WHATSAPP;
+
+/* ---------- tela: cada remera es una malla que se dobla, con peso y balanceo */
+const QUIETO = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const VIENTO = QUIETO ? 0 : 1;        // aire del ambiente: 0 = quieto, 1 = suave, 2 = ventilador
+const PESO = 1;                       // cuánto se balancean al moverlas: más alto = más movimiento
+
+// Abriendo index.html con doble clic, el navegador no deja usar las fotos como textura: se leen de local/*.js
+const pedidos = {};
+window.texturaLocal = (n, d) => { pedidos[n] && pedidos[n](d); delete pedidos[n]; };
+function traerFoto(nombre) {
+  return new Promise((ok, mal) => {
+    const poner = src => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(i)); i.onerror = mal; i.src = src; };
+    if (location.protocol.startsWith('http')) return poner(`img/${nombre}.webp`);
+    const s = document.createElement('script'); s.src = `local/${nombre}.js`; s.onerror = mal; s.onload = () => s.remove();
+    pedidos[nombre] = poner; document.head.appendChild(s);
+  });
+}
+
+const VERT = `#version 300 es
+precision highp float;
+in vec2 g; out vec2 uv; out float luz;
+uniform vec2 res, centro; uniform float H, AR, R[5], S[5], roll, t, fase, E, cara, margen; uniform vec2 corre;
+float cr(float a,float b,float c,float d,float x){return .5*(2.*b+(c-a)*x+(2.*a-5.*b+4.*c-d)*x*x+(3.*b-a-3.*c+d)*x*x*x);}
+void main(){
+  uv = mix(vec2(-margen), vec2(1.+margen), g);
+  float u = uv.x, v = uv.y, w = smoothstep(.22, 1., v);
+  // la percha es rígida; la tela la sigue por tramos, cada uno con su retraso
+  float q = clamp((v-.22)/.78, 0., 1.)*4.; int i = int(min(floor(q), 3.)); float x = q-float(i);
+  int a = max(i-1,0), b = min(i+1,4), c = min(i+2,4);
+  float r = cr(R[a],R[i],R[b],R[c],x), s = cr(S[a],S[i],S[b],S[c],x);
+  float amp = w*(.0045+.016*E), A = u*11.+fase+t*.9+v*2.2, B = u*19.-t*.65+fase*2.3-v*1.4;
+  float onda = (.55*sin(A)+.3*sin(B))*amp, pend = (6.05*cos(A)+5.7*cos(B))*amp/AR;
+  float cu = clamp((u-.496)/.32,-1.,1.), cuerpo = smoothstep(.16,.36,v);
+  float manga = smoothstep(.27,.5,abs(u-.5))*smoothstep(.2,.4,v)*(1.-smoothstep(.5,.62,v));
+  float X = cara*(u-.5)*AR, Z = cara*((.042*(1.-cu*cu))*cuerpo-manga*.03) + onda;
+  float bul = abs(cu)<1. ? -.2625*cu*cuerpo/AR : 0.;
+  float xr = X*cos(r)+Z*sin(r), zr = -X*sin(r)+Z*cos(r);
+  float y = v + onda*.55*cara + manga*sin(t*2.1+fase+u*3.)*(.0015+.007*E) - s*s*.5;
+  xr += s;
+  vec2 p = vec2(xr*cos(roll)-y*sin(roll), xr*sin(roll)+y*cos(roll))*H;
+  float per = 2200./(2200.-zr*H);
+  p = centro + p*per + corre;
+  gl_Position = vec4(p.x/res.x*2.-1., 1.-p.y/res.y*2., 0., 1.);
+  float ang = r - atan(bul)*cara + (cara<0.?3.14159:0.), d = sin(ang)*-.35+cos(ang)*.94;
+  luz = 1. + .10*(max(d,-.2)-.94) - pend*1.15*cara;
+}`;
+const FRAG = `#version 300 es
+precision highp float;
+in vec2 uv; in float luz; out vec4 o; uniform sampler2D foto; uniform float sombra, dentro, opaca;
+float A(vec2 p){ return (p.x<0.||p.y<0.||p.x>1.||p.y>1.)?0.:textureLod(foto,p,log2(float(textureSize(foto,0).y)*.034)).a; }
+void main(){
+  if(sombra>0.){ float s=0.; for(int i=0;i<20;i++){ float k=float(i)*2.4, q=.05*sqrt((float(i)+.5)/20.); s+=A(uv+vec2(cos(k)*1.33,sin(k))*q); }
+    o=vec4(.086,.09,.094,1.)*(s/20.)*sombra*opaca; return; }
+  if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) discard;
+  vec4 c=texture(foto,uv,-.35); float l=luz;
+  if(dentro>0.){ c*=smoothstep(.25,.29,uv.y); l*=.68; }
+  o=vec4(min(c.rgb*l+c.a*max(luz-1.,0.)*.11*(1.-dentro),vec3(c.a)),c.a)*opaca;
+}`;
+
+/** Lienzo de tela. Devuelve null si el equipo no tiene WebGL2 (entonces quedan las remeras planas). */
+function crearTela(lienzo) {
+  const gl = lienzo.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true });
+  if (!gl) return null;
+  const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; };
+  const prog = gl.createProgram();
+  try { gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG)); gl.bindAttribLocation(prog, 0, 'g'); gl.linkProgram(prog); }
+  catch (e) { console.warn('Tela:', e); return null; }
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  const u = {}; for (const n of ['res','centro','H','AR','R','S','roll','t','fase','E','cara','margen','corre','sombra','dentro','opaca']) u[n] = gl.getUniformLocation(prog, n);
+  const NX = 28, NY = 36, pts = [], idx = [];
+  for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) pts.push(i / NX, j / NY);
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + NX + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(u.AR, .749);
+  const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+  const fotos = new Map(); let cuadroN = 0, W = 0, Hh = 0;
+  const yo = {
+    viva: true,
+    /** Textura lista, o null mientras se carga. */
+    foto(nombre) {
+      let f = fotos.get(nombre);
+      if (!f) {
+        fotos.set(nombre, f = { tex: null, uso: cuadroN });
+        traerFoto(nombre).then(im => {
+          if (!yo.viva || fotos.get(nombre) !== f) return;
+          const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+          f.tex = x;
+        }).catch(() => { f.fallo = true; });
+      }
+      f.uso = cuadroN; return f.tex;
+    },
+    empezar(w, h, maximo) {
+      cuadroN++; const d = Math.min(devicePixelRatio || 1, 2), pw = Math.round(w * d), ph = Math.round(h * d);
+      if (lienzo.width !== pw || lienzo.height !== ph) { lienzo.width = pw; lienzo.height = ph; }
+      W = w; Hh = h; gl.viewport(0, 0, pw, ph); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(u.res, w, h);
+      if (fotos.size > maximo) for (const [n, f] of fotos) if (f.tex && cuadroN - f.uso > 60) { gl.deleteTexture(f.tex); fotos.delete(n); if (fotos.size <= maximo) break; }
+    },
+    /** Dibuja una remera colgada en (x, y) con altura h. `espalda` = textura de atrás (por defecto, la misma). */
+    dibujar(tex, espalda, f, x, y, h, t, opaca = 1) {
+      const R0 = f.R[0], frente = Math.cos(R0) >= 0, malla = () => gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+      gl.uniform2f(u.centro, x, y); gl.uniform1f(u.H, h); gl.uniform1fv(u.R, f.R); gl.uniform1fv(u.S, f.S); gl.uniform1f(u.roll, f.roll);
+      gl.uniform1f(u.t, t); gl.uniform1f(u.fase, f.fase); gl.uniform1f(u.E, f.E); gl.uniform1f(u.opaca, opaca);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniform1f(u.cara, 1); gl.uniform1f(u.margen, .14); gl.uniform2f(u.corre, 0, h * .03); gl.uniform1f(u.sombra, .26); gl.uniform1f(u.dentro, 0); malla();   // sombra
+      gl.uniform1f(u.margen, 0); gl.uniform2f(u.corre, 0, 0); gl.uniform1f(u.sombra, 0);
+      for (const c of frente ? [-1, 1] : [1, -1]) {   // primero la cara de atrás, después la que se ve
+        gl.bindTexture(gl.TEXTURE_2D, c > 0 ? tex : espalda); gl.uniform1f(u.cara, c); gl.uniform1f(u.dentro, (c > 0) === frente ? 0 : 1); malla();
+      }
+    }
+  };
+  lienzo.addEventListener('webglcontextlost', () => { yo.viva = false; });
+  return yo;
+}
+
+/* Física: resortes en cadena, del hombro al ruedo */
+const nuevaFisica = (grados, fase) => ({ R: new Float32Array(5).fill(grados * Math.PI / 180), VR: new Float32Array(5), S: new Float32Array(5), VS: new Float32Array(5), roll: 0, vroll: 0, E: 0, fase });
+const tope = (x, m) => Math.max(-m, Math.min(m, x));
+/** meta: giro de la percha en grados · dx: cuánto se corrió el gancho · empuje: aire o mano (ambos en alturas de remera) */
+function moverTela(f, meta, dx, empuje, dt, firme = false) {
+  const m = meta * Math.PI / 180, pasos = Math.max(1, Math.ceil(dt * 120)), h = dt / pasos;
+  dx *= PESO; f.roll = tope(f.roll + dx * .22, .1);
+  for (let i = 1; i < 5; i++) f.S[i] = tope(f.S[i] - dx * .5 * i / 4, .15);
+  for (let n = 0; n < pasos; n++) {
+    if (firme) { f.VR[0] = (m - f.R[0]) / h; f.R[0] = m; } else { f.VR[0] += ((m - f.R[0]) * 85 - f.VR[0] * 12) * h; f.R[0] += f.VR[0] * h; }
+    f.vroll += (-f.roll * 42 - f.vroll * 3.2 - empuje * .5) * h; f.roll = tope(f.roll + f.vroll * h, .1);
+    for (let i = 1; i < 5; i++) {
+      f.VR[i] += ((f.R[i - 1] - f.R[i]) * 270 - f.VR[i] * 14) * h; f.R[i] += f.VR[i] * h;
+      f.VS[i] += ((f.S[i - 1] - f.S[i]) * 120 - f.S[i] * 26 - f.VS[i] * 5 + empuje * i) * h; f.S[i] = tope(f.S[i] + f.VS[i] * h, .15);
+    }
+  }
+  const e = Math.min(1, Math.abs(f.VS[4]) * .9 + Math.abs(f.VR[4]) * .13);
+  f.E += (e - f.E) * (1 - Math.exp(-dt * (e > f.E ? 9 : 1.8)));
+}
+
+
+/* ---------- filtros */
+let filtroColor = 'todas', filtroCol = 'Todas', texto = '';
+const cols = ['Todas', ...new Set(PRODUCTOS.map(p => p.coleccion))];
+$('#colecciones').innerHTML = cols.map(c => `<button aria-pressed="${c === 'Todas'}">${c}</button>`).join('');
+$('#colecciones').onclick = e => { const b = e.target.closest('button'); if (!b) return; filtroCol = b.textContent; marcar('#colecciones button', b); armar(); };
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { filtroColor = b.dataset.color; marcar('nav button', b); armar(); });
+$('#buscar').oninput = e => { texto = e.target.value.trim().toLowerCase(); armar(); };
+function marcar(sel, b) { document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', x === b)); }
+const sinTilde = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/* ---------- perchero */
+const per = $('#perchero'), barra = $('#barra');
+let tela = crearTela($('#lienzo')), antes = 0, mano = 0;
+let lista = [], nodos = [], paso = 100, ancho = 300, alto = 400, total = 1;
+let scroll = 0, vel = 0, focoX = 0, arrastre = null, actual = -1;
+const AR = .749, GRANDE = 1.5;   // GRANDE: cuánto crece la remera que está de frente
+
+function armar() {
+  const t = sinTilde(texto);
+  const elegidos = PRODUCTOS.filter(p =>
+    (filtroCol === 'Todas' || p.coleccion === filtroCol) &&
+    (filtroColor === 'todas' || p.variantes[filtroColor]) &&
+    (!t || sinTilde(p.nombre + ' ' + p.coleccion).includes(t)));
+  lista = elegidos.map(p => ({ p, v: filtroColor !== 'todas' ? filtroColor : (p.variantes.negra ? 'negra' : 'blanca') }));
+  nodos.forEach(n => n.remove()); nodos = [];
+  $('#vacio').style.display = lista.length ? 'none' : 'grid';
+  medir();
+  // se repite la lista hasta llenar la pantalla para que el perchero sea infinito
+  const vueltas = lista.length ? Math.max(1, Math.ceil((innerWidth + ancho * 4) / (lista.length * paso))) : 0;
+  for (let r = 0; r < vueltas; r++) lista.forEach((it, i) => {
+    const b = document.createElement('button');
+    b.className = 'prenda'; b.style.height = alto * GRANDE + 'px'; b.setAttribute('aria-label', `${it.p.nombre}, remera ${it.v}`);
+    b.innerHTML = `<img src="${img(it.p.variantes[it.v], true)}" alt="" loading="${r ? 'lazy' : 'eager'}">`;
+    b.onclick = e => { if (arrastre && arrastre.movio) return; abrir(it.p, it.v); };
+    b._i = i; b._k = nodos.length; per.appendChild(b); nodos.push(b);
+  });
+  total = nodos.length * paso; actual = -1;
+}
+function medir() {
+  const h = per.clientHeight;
+  // tamaño de las remeras: 300 px como máximo en reposo (la elegida crece GRANDE veces); para agrandarlas o achicarlas, cambiá ese número
+  alto = Math.max(130, Math.min(h * .84 / GRANDE, 300, innerWidth * .95 / GRANDE)); ancho = alto * AR;
+  paso = ancho * (innerWidth < 760 ? .46 : .42);
+  barra.style.top = Math.max(14, (h - alto * GRANDE) * .45) + 'px';
+  nodos.forEach(n => n.style.height = alto * GRANDE + 'px');   // se dibuja al tamaño mayor y se achica: nunca se estira
+}
+addEventListener('resize', () => { armar(); });
+
+
+per.addEventListener('pointermove', e => {
+  const r = per.getBoundingClientRect(); if (e.pointerType === 'mouse') { mano += tope(e.movementX || 0, 60); focoX = e.clientX - r.left; per._sobre = true; }
+  if (arrastre) { const dx = e.clientX - arrastre.x; if (Math.abs(dx) > 4) arrastre.movio = true; scroll -= dx; vel = -dx; arrastre.x = e.clientX; }
+});
+per.addEventListener('pointerleave', () => { per._sobre = false; });
+per.addEventListener('pointerdown', e => { arrastre = { x: e.clientX, movio: false }; per.classList.add('arrastrando'); });
+addEventListener('pointerup', () => { if (!arrastre) return; per.classList.remove('arrastrando'); setTimeout(() => arrastre = null, 0); });
+addEventListener('pointercancel', () => { arrastre = null; per.classList.remove('arrastrando'); });
+per.addEventListener('wheel', e => { e.preventDefault(); vel += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * .35; }, { passive: false });
+addEventListener('keydown', e => {
+  if ($('#ficha').classList.contains('abierta') || document.activeElement === $('#buscar')) return;
+  if (e.key === 'ArrowRight') vel += paso * .25; if (e.key === 'ArrowLeft') vel -= paso * .25;
+});
+
+const tactil = matchMedia('(pointer:coarse)');
+function cuadro(ahora = performance.now()) {
+  const dt = Math.min(.05, Math.max(.001, (ahora - antes) / 1000)), f60 = dt * 60, seg = ahora / 1000; antes = ahora;
+  const W = per.clientWidth, n = nodos.length;
+  const tocando = tactil.matches;
+  if (n && !$('#ficha').classList.contains('abierta')) {
+    if (!arrastre) { scroll += vel * f60; vel *= Math.pow(.92, f60); if (!per._sobre && !tocando && Math.abs(vel) < .2) scroll += .35 * f60; }
+    const objetivo = (per._sobre || tocando || arrastre) ? 1 : 0;
+    const fx = tocando || !per._sobre ? W / 2 : focoX;
+    const s1 = ancho * .9, top = parseFloat(barra.style.top) - 2;
+    // 1) cuál es la elegida: una sola, la más cercana al mouse (o al centro en el celular)
+    const pos = k => ((k * paso - scroll) % total + total) % total - ancho * 2;
+    let mejor = 1e9, mi = -1;
+    for (let k = 0; k < n; k++) { const q = Math.abs(pos(k) - fx) - (k === actual ? paso * .08 : 0); if (q < mejor) { mejor = q; mi = k; } }
+    const conTeclado = document.activeElement && document.activeElement.matches('.prenda:focus-visible') ? nodos.indexOf(document.activeElement) : -1;
+    if (conTeclado >= 0 && !per._sobre) mi = conTeclado;
+    const hay = objetivo || conTeclado >= 0, xs = pos(mi);
+    if (tocando && !arrastre && Math.abs(vel) < 2.5) { scroll += (xs - fx) * (1 - Math.pow(.9, f60)); vel *= Math.pow(.8, f60); }   // en el celular, la elegida termina centrada
+    // 2) la elegida crece y queda de frente; las demás siguen chicas, de costado, y le abren lugar
+    if (tela && !tela.viva) { tela = null; nodos.forEach(e => e.classList.remove('tela')); }
+    const ver = [], suave = 1 - Math.pow(.87, f60), empujon = mano / dt / alto * .35; mano = 0;
+    for (let k = 0; k < n; k++) {
+      const el = nodos[k], x = pos(k), j = Math.round((x - xs) / paso), lado = Math.sign(j), sola = hay && k === mi;
+      const metaG = sola ? 1 : 0, metaA = hay ? lado * (s1 - paso) : 0, metaR = sola ? 0 : hay && lado ? lado * 62 : 62;
+      if (el._g === undefined) { el._g = metaG; el._a = metaA; el._r = metaR; }
+      el._g += (metaG - el._g) * suave; el._a += (metaA - el._a) * suave; el._r += (metaR - el._r) * suave;
+      const px = x + el._a;
+      if (px < -ancho || px > W + ancho) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; el._px = undefined; continue; }   // fuera de pantalla: no se dibuja
+      el.style.visibility = '';
+      el.style.transform = `translate3d(${px - ancho * GRANDE / 2}px,${top}px,0) perspective(2200px) rotateY(${el._r}deg) scale(${(1 + (GRANDE - 1) * el._g) / GRANDE})`;
+      el.style.zIndex = 1000 - Math.abs(j);
+      if (!tela) continue;
+      const it = lista[el._i], tex = tela.foto(it.p.variantes[it.v] + '-s'), h = alto * (1 + (GRANDE - 1) * el._g);
+      const f = el._f || (el._f = nuevaFisica(el._r, k * 1.7));
+      const dx = el._px === undefined || Math.abs(px - el._px) > ancho ? 0 : (px - el._px) / h; el._px = px;
+      const cerca = Math.exp(-Math.pow((px - focoX) / (ancho * .7), 2));
+      const aire = VIENTO * (.16 * Math.sin(seg * .9 - px * .005) + .1 * Math.sin(seg * 2.3 + k * 1.9) + .22 * Math.pow(Math.max(0, Math.sin(seg * .35 - px * .0022)), 6) * Math.sin(seg * 3.1 + k));
+      moverTela(f, metaR, dx, aire + tope(empujon * cerca * PESO, 7), dt);
+      el.classList.toggle('tela', !!tex);
+      if (tex) ver.push({ tex, atras: tela.foto('lisa-' + it.v + '-s') || tex, f, px, h, j: Math.abs(j) });
+    }
+    if (tela) {
+      tela.empezar(W, per.clientHeight, 34); ver.sort((a, b) => b.j - a.j);
+      for (const o of ver) tela.dibujar(o.tex, o.atras, o.f, o.px, top, o.h, seg);
+    }
+    if (mi !== actual && mi >= 0) {
+      actual = mi; const it = lista[nodos[mi]._i];
+      $('#actColeccion').textContent = it.p.coleccion; $('#actNombre').textContent = it.p.nombre;
+      $('#actPrecio').textContent = 'Remera ' + it.v + (PRECIO ? ' · ' + precioTxt() : '');
+    }
+  }
+  requestAnimationFrame(cuadro);
+}
+
+/* ---------- ficha */
+let fp = null, fv = null, ft = null, ang = 0, angVel = 0, girando = null, t0 = 0;
+let telaF = crearTela($('#lienzoFicha')), fisF = null, antesF = 0, jalon = 0;
+function abrir(p, v) {
+  fp = p; fv = v; ft = null;
+  $('#fColeccion').textContent = p.coleccion; $('#fNombre').textContent = p.nombre; $('#fPrecio').textContent = precioTxt();
+  $('#fColores').innerHTML = Object.keys(p.variantes).map(c => `<button class="color" style="background:${c === 'negra' ? '#151515' : '#fafafa'}" aria-label="Color ${c}" aria-pressed="false" data-c="${c}"></button>`).join('');
+  $('#fTalles').innerHTML = TALLES.map(t => `<button class="talle" aria-pressed="false">${t}</button>`).join('');
+  $('#fTalleNombre').textContent = ''; $('#aviso').textContent = '';
+  $('#agregar').textContent = TEXTO_BOTON; $('#agregar').hidden = !WHATSAPP && !INSTAGRAM; $('#agregar').classList.remove('listo');
+  ponerColor(v); ang = 0; angVel = 0; t0 = performance.now();
+  fisF = nuevaFisica(-75, 1); fisF.roll = .08; for (let i = 1; i < 5; i++) fisF.S[i] = -.025 * i;   // entra girando y balanceándose
+  $('#ficha').classList.add('abierta'); $('#giro').style.animation = 'none'; void $('#giro').offsetWidth; $('#giro').style.animation = '';
+  history.replaceState(null, '', '#' + p.id); $('#cerrar').focus();
+}
+function ponerColor(c) {
+  fv = c; $('#fFrente').src = img(fp.variantes[c]); $('#fFrente').alt = `${fp.nombre}, remera ${c}`;
+  $('#fAtras').src = img('lisa-' + c); $('#fColorNombre').textContent = c === 'negra' ? 'Negra' : 'Blanca';
+  document.querySelectorAll('#fColores .color').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
+}
+$('#fColores').onclick = e => { const b = e.target.closest('.color'); if (b) ponerColor(b.dataset.c); };
+$('#fTalles').onclick = e => { const b = e.target.closest('.talle'); if (!b) return; ft = b.textContent; marcar('#fTalles .talle', b); $('#fTalleNombre').textContent = ft; $('#aviso').textContent = ''; };
+function cerrar() { $('#ficha').classList.remove('abierta'); history.replaceState(null, '', location.pathname); }
+$('#cerrar').onclick = cerrar;
+addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#carrito').classList.contains('si')) carrito(false); else cerrar(); } });
+
+const esc = $('#escena');
+esc.addEventListener('pointerdown', e => { girando = { x: e.clientX }; esc.classList.add('arrastrando'); esc.setPointerCapture(e.pointerId); });
+esc.addEventListener('pointermove', e => { if (!girando) return; const dx = e.clientX - girando.x; ang += dx * .5; angVel = dx * .5; jalon += dx; girando.x = e.clientX; });
+esc.addEventListener('pointerup', () => { girando = null; esc.classList.remove('arrastrando'); });
+esc.addEventListener('pointercancel', () => { girando = null; esc.classList.remove('arrastrando'); });
+function giroCuadro(t) {
+  const dt = Math.min(.05, Math.max(.001, (t - antesF) / 1000)), f60 = dt * 60; antesF = t;
+  if ($('#ficha').classList.contains('abierta')) {
+    if (!girando) {
+      ang += angVel * f60; angVel *= Math.pow(.94, f60);
+      if (Math.abs(angVel) < .3) { const destino = Math.round(ang / 180) * 180; ang += (destino - ang) * (1 - Math.pow(.94, f60)); }
+    }
+    const balanceo = Math.sin((t - t0) / 900) * 4 * (girando ? 0 : 1);
+    $('#giro').style.transform = `rotateY(${ang + balanceo}deg)`;
+    if (telaF && !telaF.viva) { telaF = null; esc.classList.remove('tela'); }
+    if (telaF && fisF) {
+      const n = fp.variantes[fv], g = $('#giro'), h = g.offsetHeight, l = 'lisa-' + fv;
+      const gl = telaF.foto(n), frente = gl || telaF.foto(n + '-s'), atras = telaF.foto(l) || telaF.foto(l + '-s') || frente, s = t / 1000;
+      const aire = VIENTO * (.14 * Math.sin(s * .8) + .09 * Math.sin(s * 2.1 + 1));
+      moverTela(fisF, ang + balanceo, 0, aire + tope(jalon / dt / h * .12 * PESO, 4), dt); jalon = 0;
+      esc.classList.toggle('tela', !!frente);
+      telaF.empezar(esc.clientWidth, esc.clientHeight, 6);
+      if (frente) telaF.dibujar(frente, atras, fisF, g.offsetLeft + g.offsetWidth / 2, g.offsetTop, h, s);
+    }
+  }
+  requestAnimationFrame(giroCuadro);
+}
+
+/* ---------- carrito */
+const TEXTO_BOTON = WHATSAPP ? 'Agregar al carrito' : 'Consultar por Instagram';
+let cart = JSON.parse(localStorage.getItem('carrito') || '[]');
+const guardarCart = () => { localStorage.setItem('carrito', JSON.stringify(cart)); pintarCart(); };
+$('#agregar').onclick = () => {
+  const b = $('#agregar');
+  if (!WHATSAPP) {   // copia el mensaje y abre el chat de Instagram
+    const msg = `Hola! Me interesa la remera "${fp.nombre}" (${fv}${ft ? ', talle ' + ft : ''}).`;
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).then(() => { $('#aviso').textContent = 'Te copiamos el mensaje: pegalo en el chat'; }).catch(() => {});
+    open('https://ig.me/m/' + INSTAGRAM, '_blank', 'noopener'); return;
+  }
+  if (!ft) { $('#aviso').textContent = 'Elegí un talle'; b.classList.remove('falta'); void b.offsetWidth; b.classList.add('falta'); return; }
+  const id = fp.id + '|' + fv + '|' + ft, ya = cart.find(x => x.id === id);
+  if (ya) ya.n++; else cart.push({ id, nombre: fp.nombre, color: fv, talle: ft, img: fp.variantes[fv], n: 1 });
+  guardarCart(); b.textContent = 'Agregado ✓'; b.classList.add('listo');
+  setTimeout(() => { b.textContent = TEXTO_BOTON; b.classList.remove('listo'); }, 1600);
+};
+function pintarCart() {
+  const n = cart.reduce((a, x) => a + x.n, 0), c = $('#cuenta');
+  c.textContent = n; c.classList.toggle('si', n > 0);
+  $('#lista').innerHTML = cart.length ? cart.map((x, i) => `<div class="item"><img src="${img(x.img, true)}" alt=""><div><b>${x.nombre}</b><small>Remera ${x.color} · Talle ${x.talle}</small><div class="cant"><button data-i="${i}" data-d="-1" aria-label="Uno menos">−</button>${x.n}<button data-i="${i}" data-d="1" aria-label="Uno más">+</button></div></div><button class="quitar" data-i="${i}" data-d="x">Quitar</button></div>`).join('') : '<div class="nada">Tu carrito está vacío.</div>';
+  $('#pedir').disabled = !cart.length; $('#pedir').style.opacity = cart.length ? 1 : .4;
+}
+$('#lista').onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return; const x = cart[b.dataset.i];
+  if (b.dataset.d === 'x') cart.splice(b.dataset.i, 1); else { x.n += +b.dataset.d; if (x.n < 1) cart.splice(b.dataset.i, 1); } guardarCart(); };
+function carrito(si) { $('#carrito').classList.toggle('si', si); $('#velo').classList.toggle('si', si); if (si) $('#cerrarCarrito').focus(); }
+$('#abrirCarrito').onclick = () => carrito(true); $('#cerrarCarrito').onclick = () => carrito(false); $('#velo').onclick = () => carrito(false);
+$('#pedir').onclick = () => {
+  const msg = 'Hola! Quiero hacer este pedido:\n' + cart.map(x => `• ${x.n} × ${x.nombre} (remera ${x.color}, talle ${x.talle})`).join('\n');
+  if (!WHATSAPP) { alert('Falta configurar el número de WhatsApp en el archivo index.html (línea WHATSAPP).\n\nEl mensaje sería:\n\n' + msg); return; }
+  open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
+};
+
+/* ---------- inicio */
+armar(); pintarCart(); requestAnimationFrame(cuadro); requestAnimationFrame(giroCuadro);
+if (location.hash) { const p = PRODUCTOS.find(x => x.id === location.hash.slice(1)); if (p) abrir(p, p.variantes.negra ? 'negra' : 'blanca'); }
+</script>
+</body>
+</html>
